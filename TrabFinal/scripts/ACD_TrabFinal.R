@@ -20,7 +20,7 @@ dados <- dados2 %>%
   dplyr::filter(!TP_SITUACAO_FUNCIONAMENTO %in% c(2,3)) %>%
   droplevels()
 
-teste <- read_parquet("../outputs/dadosEscolaLimpos.parquet") 
+#teste <- read_parquet("../outputs/dadosEscolaLimpos.parquet") 
 # Testar o banco final sem precisar rodar o script todo
 
 # ============================================
@@ -47,13 +47,13 @@ dados <- dados %>%
 # mas ajuda principalmente na hora da imputação dos NAs das categóricas
 
 # As únicas quantitativas de verdade são as com prefixo QT_
-numericas <- grep("^QT_", names(dados), value = TRUE)
+quantitativas <- grep("^QT_", names(dados), value = TRUE)
 
 # 88888 representa NA nessas variáveis QT
-dados[numericas] <- lapply(dados[numericas], function(x) replace(x, x %in% 88888, NA))
+dados[quantitativas] <- lapply(dados[quantitativas], function(x) replace(x, x %in% 88888, NA))
 
 numericas <- names(dados)[sapply(dados, is.numeric)]
-categoricas <- setdiff(numericas, categoricas)
+categoricas <- setdiff(numericas, quantitativas)
 dados[categoricas] <- lapply(dados[categoricas], as.factor)
 
 # ============================================
