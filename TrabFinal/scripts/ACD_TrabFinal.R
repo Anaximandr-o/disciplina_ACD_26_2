@@ -11,6 +11,9 @@ library(dplyr)
 # Definição de semente para reprodutibilidade
 set.seed(47) 
 
+teste <- read_parquet("../outputs/dadosEscolaLimpos.parquet") 
+# Testar o banco final sem precisar rodar o script todo
+
 # ============================================
 # 2. Leitura dos Dados
 # ============================================
@@ -19,9 +22,6 @@ dados2 <- read.csv2("../dados/Tabela_Escola_2025_V2.csv", fileEncoding = "Window
 dados <- dados2 %>%
   dplyr::filter(!TP_SITUACAO_FUNCIONAMENTO %in% c(2,3)) %>%
   droplevels()
-
-teste <- read_parquet("../outputs/dadosEscolaLimpos.parquet") 
-# Testar o banco final sem precisar rodar o script todo
 
 # ============================================
 # 3. Criação da variável resposta
