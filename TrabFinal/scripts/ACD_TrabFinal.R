@@ -41,8 +41,20 @@ dados <- dados %>%
 # ============================================
 # 4. Transformando variáveis
 # ============================================
-# Transformando algumas variáveis numéricas em categóricas, pq apesar dos valores serem números,
-# eles representam uma opção, não um valor numérico.
+# Transformando variáveis "numéricas" em variáveis categóricas
+# Algumas variáveis cat apresentam números como resposta (por ex, 1 é sim e 0 é não)
+# E o banco trata elas como num por causa disso, mas tá errado! Ajeitar isso ajuda em mta coisa
+# mas ajuda principalmente na hora da imputação dos NAs das categóricas
+
+# As únicas quantitativas de verdade são as com prefixo QT_
+numericas <- grep("^QT_", names(dados), value = TRUE)
+
+# 88888 representa NA nessas variáveis QT
+dados[numericas] <- lapply(dados[numericas], function(x) replace(x, x %in% 88888, NA))
+
+numericas <- names(dados)[sapply(dados, is.numeric)]
+categoricas <- setdiff(numericas, categoricas)
+dados[categoricas] <- lapply(dados[categoricas], as.factor)
 
 # ============================================
 # 5. Remoção de variáveis
