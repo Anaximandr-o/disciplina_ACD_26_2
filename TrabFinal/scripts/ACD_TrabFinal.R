@@ -20,7 +20,7 @@ dados <- dados2 %>%
   dplyr::filter(!TP_SITUACAO_FUNCIONAMENTO %in% c(2,3)) %>%
   droplevels()
 
-#teste <- read_parquet("../outputs/dadosEscolaLimpos.parquet") 
+teste <- read_parquet("../outputs/dadosEscolaLimpos.parquet") 
 # Testar o banco final sem precisar rodar o script todo
 
 # ============================================
