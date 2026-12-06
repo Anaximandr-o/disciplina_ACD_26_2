@@ -128,10 +128,17 @@ dados$CO_ESCOLA_SEDE_VINCULADA <- NULL
 dados$TP_OCUPACAO_PREDIO_ESCOLAR <- NULL
 dados$TP_OCUPACAO_GALPAO <- NULL
 
+# Removendo as 5 variáveis mais importantes
+dados$IN_ALIMENTACAO <- NULL
+dados$IN_ORGAO_CONSELHO_ESCOLAR <- NULL
+dados$IN_ORGAO_ASS_PAIS_MESTRES <- NULL
+dados$IN_COMUM_CRECHE <- NULL
+dados$TP_LOCALIZACAO <- NULL
+
 # Removendo a variável resposta
 dados$CO_REDE <- NULL
 
-# Antes o banco apresentava 290 variáveis, agora apresenta 234.
+# Antes o banco apresentava 290 variáveis, agora apresenta 229.
 # A quantidade de observações também diminiui, indo de 214.192 linhas para 180.540.
 
 
