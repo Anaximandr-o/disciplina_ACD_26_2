@@ -128,7 +128,10 @@ dados$CO_ESCOLA_SEDE_VINCULADA <- NULL
 dados$TP_OCUPACAO_PREDIO_ESCOLAR <- NULL
 dados$TP_OCUPACAO_GALPAO <- NULL
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 24d3d786224bb1cf5fa7f32583522a8b9fc3fbbc
 # Removendo a variável resposta
 dados$CO_REDE <- NULL
 
