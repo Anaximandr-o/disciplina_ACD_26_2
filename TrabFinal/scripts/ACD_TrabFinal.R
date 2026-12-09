@@ -132,7 +132,7 @@ dados$TP_OCUPACAO_GALPAO <- NULL
 # Removendo a variável resposta
 dados$CO_REDE <- NULL
 
-# Antes o banco apresentava 290 variáveis, agora apresenta 229.
+# Antes o banco apresentava 290 variáveis, agora apresenta 233.
 # A quantidade de observações também diminiui, indo de 214.192 linhas para 180.540.
 
 
